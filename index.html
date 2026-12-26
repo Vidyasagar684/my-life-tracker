@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9e4e7">
+<meta name="description" content="A private daily tracker for finance, fitness, food and life.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<title>My Life Tracker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="profile-card">
+      <img src="assets/profile.jpg" alt="Your profile photo" class="avatar">
+      <div class="hello-small">YOUR PERSONAL SPACE</div>
+      <h2 id="sideGreeting">Hello!</h2>
+      <p>One day at a time.</p>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-item" data-view="calendar"><span>▦</span>Calendar</button>
+      <button class="nav-item" data-view="finance"><span>₹</span>Finance</button>
+      <button class="nav-item" data-view="fitness"><span>⌁</span>Fitness</button>
+      <button class="nav-item" data-view="diet"><span>♧</span>Diet</button>
+      <button class="nav-item" data-view="reports"><span>◷</span>Reports</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span>Settings</button>
+    </nav>
+    <div class="side-note"><span class="crown">✦</span><b>Your progress matters.</b><small>Build a better record, one day at a time.</small></div>
+    <div class="side-footer">MY LIFE TRACKER <span>v1.0</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="todayLabel">YOUR PERSONAL DASHBOARD</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions">
+        <label class="searchbox"><span>⌕</span><input id="quickSearch" placeholder="Search this month..." aria-label="Search entries"></label>
+        <button class="icon-button" id="privacyToggle" title="Hide or reveal finance totals">◉</button>
+        <button class="user-chip" id="profileButton"><img src="assets/profile.jpg" alt=""><span>My Space</span></button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="pill">YOUR DAILY COMPANION</span>
+          <h2 id="heroGreeting">Good day!</h2>
+          <p>Small steps today. A stronger, healthier and more organised you tomorrow.</p>
+          <button class="primary-btn" id="todayEntryBtn">＋ Add today's entry</button>
+        </div>
+        <img src="assets/profile.jpg" alt="Profile portrait" class="hero-photo">
+        <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Your overview</h2></div><span class="muted" id="monthCaption"></span></div>
+      <div class="stats-grid">
+        <article class="stat-card stat-teal"><div class="stat-top"><span class="stat-icon">₹</span><span class="stat-label">Expenses this month</span></div><strong id="statExpenses">₹0</strong><small id="statExpenseSub">Your spending overview</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon">⌁</span><span class="stat-label">Workout days</span></div><strong id="statWorkouts">0</strong><small>Days with activity this month</small></article>
+        <article class="stat-card stat-ice"><div class="stat-top"><span class="stat-icon">♧</span><span class="stat-label">Diet entries</span></div><strong id="statMeals">0</strong><small>Meals recorded this month</small></article>
+        <article class="stat-card stat-lilac"><div class="stat-top"><span class="stat-icon">◷</span><span class="stat-label">Current streak</span></div><strong id="statStreak">0 days</strong><small>Consecutive days with a log</small></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel calendar-panel">
+          <div class="panel-head"><div><span class="eyebrow">YOUR ROUTINE</span><h3>Calendar</h3></div><button class="text-btn" data-goto="calendar">Open calendar ↗</button></div>
+          <div class="mini-calendar" id="miniCalendar"></div>
+          <div class="legend"><span><i class="dot dot-finance"></i>Finance</span><span><i class="dot dot-fitness"></i>Workout</span><span><i class="dot dot-diet"></i>Diet</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Latest entries</h3></div></div>
+          <div id="recentEntries" class="recent-list"><div class="empty-state">Your daily records will appear here.</div></div>
+        </section>
+      </div>
+      <section class="quote-strip"><span class="quote-star">✧</span><div><b>Consistency over perfection.</b><small>Your calendar becomes your story. Keep showing up.</small></div><button class="soft-btn" data-goto="calendar">View my days</button></section>
+    </section>
+
+    <section class="view" id="view-calendar">
+      <div class="section-heading"><div><span class="eyebrow">DAY BY DAY</span><h2>Your calendar</h2><p class="muted">Choose any date to add or review your records.</p></div></div>
+      <section class="panel full-calendar-panel">
+        <div class="calendar-controls"><button class="round-btn" id="prevMonth" aria-label="Previous month">‹</button><h3 id="calendarMonth"></h3><button class="round-btn" id="nextMonth" aria-label="Next month">›</button><button class="soft-btn today-btn" id="goToday">Today</button></div>
+        <div class="calendar-grid calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="calendar-grid" id="fullCalendar"></div>
+        <div class="legend"><span><i class="dot dot-finance"></i>Finance</span><span><i class="dot dot-fitness"></i>Workout</span><span><i class="dot dot-diet"></i>Diet</span></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-finance">
+      <div class="section-heading"><div><span class="eyebrow">MONEY HABITS</span><h2>Finance</h2><p class="muted">Track income and expenses by date.</p></div><button class="primary-btn" id="financeAdd">＋ Add transaction</button></div>
+      <div class="stats-grid finance-stats">
+        <article class="stat-card stat-teal"><span class="stat-label">Income this month</span><strong id="financeIncome">₹0</strong></article>
+        <article class="stat-card"><span class="stat-label">Expenses this month</span><strong id="financeExpense">₹0</strong></article>
+        <article class="stat-card stat-lilac"><span class="stat-label">Balance this month</span><strong id="financeBalance">₹0</strong></article>
+      </div>
+      <section class="panel"><div class="panel-head"><div><span class="eyebrow">TRANSACTION HISTORY</span><h3>Recent transactions</h3></div><input type="month" id="financeMonth" class="month-input"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Details</th><th>Category</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="financeRows"></tbody></table></div></section>
+    </section>
+
+    <section class="view" id="view-fitness">
+      <div class="section-heading"><div><span class="eyebrow">MOVE WITH PURPOSE</span><h2>Fitness</h2><p class="muted">Record workouts, steps, distance and body measurements.</p></div><button class="primary-btn" id="fitnessAdd">＋ Add workout</button></div>
+      <div class="stats-grid"><article class="stat-card stat-teal"><span class="stat-label">Workout days</span><strong id="fitnessDays">0</strong></article><article class="stat-card"><span class="stat-label">Running distance</span><strong id="fitnessDistance">0 km</strong></article><article class="stat-card stat-lilac"><span class="stat-label">Workout time</span><strong id="fitnessMinutes">0 min</strong></article></div>
+      <section class="panel"><div class="panel-head"><h3>Workout history</h3><input type="month" id="fitnessMonth" class="month-input"></div><div id="workoutList" class="record-list"></div></section>
+    </section>
+
+    <section class="view" id="view-diet">
+      <div class="section-heading"><div><span class="eyebrow">EAT WITH AWARENESS</span><h2>Diet & nutrition</h2><p class="muted">Log meals and keep an eye on calories and protein.</p></div><button class="primary-btn" id="dietAdd">＋ Add meal</button></div>
+      <div class="stats-grid"><article class="stat-card stat-teal"><span class="stat-label">Calories recorded</span><strong id="dietCalories">0</strong></article><article class="stat-card"><span class="stat-label">Protein recorded</span><strong id="dietProtein">0 g</strong></article><article class="stat-card stat-lilac"><span class="stat-label">Meals logged</span><strong id="dietMeals">0</strong></article></div>
+      <section class="panel"><div class="panel-head"><h3>Meal history</h3><input type="month" id="dietMonth" class="month-input"></div><div id="mealList" class="record-list"></div></section>
+    </section>
+
+    <section class="view" id="view-reports">
+      <div class="section-heading"><div><span class="eyebrow">SEE YOUR PROGRESS</span><h2>Reports</h2><p class="muted">A simple monthly snapshot of your habits.</p></div><input type="month" id="reportMonth" class="month-input"></div>
+      <div class="report-grid">
+        <section class="panel"><span class="eyebrow">FINANCE</span><h3>Money summary</h3><div class="report-number" id="reportMoney">₹0</div><p class="muted">Net balance for selected month</p><div id="categoryBars" class="bars"></div></section>
+        <section class="panel"><span class="eyebrow">FITNESS</span><h3>Activity summary</h3><div class="report-number" id="reportWorkoutDays">0 days</div><p class="muted">Workout days in selected month</p><div class="progress-track"><div id="workoutProgress" class="progress-fill"></div></div><small class="muted">Based on a 20-day monthly activity goal</small></section>
+        <section class="panel"><span class="eyebrow">NUTRITION</span><h3>Nutrition summary</h3><div class="report-number" id="reportProtein">0 g</div><p class="muted">Total protein recorded</p><div class="progress-track"><div id="proteinProgress" class="progress-fill"></div></div><small class="muted">Average protein per logged day</small></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="section-heading"><div><span class="eyebrow">YOUR APP, YOUR RULES</span><h2>Settings & backup</h2><p class="muted">Manage your profile and keep a safe copy of your data.</p></div></div>
+      <div class="settings-grid">
+        <section class="panel"><h3>Profile</h3><label class="field-label">Your name<input id="nameSetting" value="Sagar" maxlength="40"></label><button class="primary-btn" id="saveProfile">Save profile</button><p class="muted tiny">Your photo is included in this app's profile area.</p></section>
+        <section class="panel"><h3>Data backup</h3><p class="muted">Export all your entries as a JSON backup. Import it later to restore your records on this or another device.</p><div class="button-row"><button class="primary-btn" id="exportData">↓ Export backup</button><label class="soft-btn file-label">↑ Import backup<input type="file" id="importData" accept=".json,application/json" hidden></label></div><p class="muted tiny" id="backupStatus">Your records are saved in this browser on this device.</p></section>
+        <section class="panel"><h3>Privacy</h3><p class="muted">Finance totals can be hidden from the dashboard with the eye button. App data is stored locally in this browser.</p><button class="soft-btn" id="hideFinanceSetting">Toggle finance privacy</button></section>
+        <section class="panel"><h3>About</h3><p class="muted">My Life Tracker · Version 1.0</p><p class="muted tiny">Designed for personal daily tracking. No account or subscription is required.</p></section>
+      </div>
+    </section>
+    <footer class="footer">MY LIFE TRACKER <span>Made for your everyday progress</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="entryModal" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-head"><div><span class="eyebrow">YOUR DAILY RECORD</span><h2 id="modalDateTitle">Daily entry</h2></div><button class="round-btn" id="closeModal" aria-label="Close">×</button></div>
+    <div class="tab-row">
+      <button class="entry-tab active" data-tab="finance">₹ Finance</button><button class="entry-tab" data-tab="fitness">⌁ Workout</button><button class="entry-tab" data-tab="diet">♧ Diet</button><button class="entry-tab" data-tab="journal">✎ Notes</button>
+    </div>
+    <form id="financeForm" class="entry-form active">
+      <div class="form-grid"><label>Type<select id="fType"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>Amount (₹)<input id="fAmount" type="number" min="0" step="0.01" placeholder="0" required></label><label>Details<input id="fDetails" placeholder="e.g. Petrol, salary" required></label><label>Category<select id="fCategory"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Salary</option><option>Farm</option><option>Home</option><option>Other</option></select></label><label>Payment method<select id="fPayment"><option>UPI</option><option>Cash</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label></div><button class="primary-btn" type="submit">Save transaction</button>
+    </form>
+    <form id="fitnessForm" class="entry-form">
+      <div class="form-grid"><label>Activity<input id="wActivity" placeholder="e.g. Running, push-ups" required></label><label>Duration (minutes)<input id="wDuration" type="number" min="0" step="1" placeholder="30"></label><label>Distance (km)<input id="wDistance" type="number" min="0" step="0.01" placeholder="0"></label><label>Sets / reps / details<input id="wDetails" placeholder="e.g. 3 sets × 15 reps"></label><label>Body weight (kg)<input id="wWeight" type="number" min="0" step="0.1" placeholder="Optional"></label></div><button class="primary-btn" type="submit">Save workout</button>
+    </form>
+    <form id="dietForm" class="entry-form">
+      <div class="form-grid"><label>Meal<select id="dMeal"><option>Breakfast</option><option>Lunch</option><option>Evening snack</option><option>Dinner</option><option>Other</option></select></label><label>Food / drink<input id="dFood" placeholder="e.g. Eggs, rice and sambar" required></label><label>Calories (kcal)<input id="dCalories" type="number" min="0" step="1" placeholder="Optional"></label><label>Protein (grams)<input id="dProtein" type="number" min="0" step="0.1" placeholder="Optional"></label><label>Water (ml)<input id="dWater" type="number" min="0" step="50" placeholder="Optional"></label></div><button class="primary-btn" type="submit">Save meal</button>
+    </form>
+    <form id="journalForm" class="entry-form">
+      <div class="form-grid"><label>Sleep (hours)<input id="jSleep" type="number" min="0" max="24" step="0.1" placeholder="7.5"></label><label>Mood<select id="jMood"><option>Good</option><option>Great</option><option>Okay</option><option>Low</option><option>Stressed</option></select></label><label class="wide-field">Notes<textarea id="jNotes" rows="4" placeholder="What happened today?"></textarea></label></div><button class="primary-btn" type="submit">Save daily notes</button>
+    </form>
+    <div class="day-summary" id="daySummary"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
